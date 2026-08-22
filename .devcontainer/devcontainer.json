@@ -1,0 +1,31 @@
+{
+  "name": "Parking System",
+  "dockerComposeFile": ["../docker-compose.yml", "../docker-compose.override.yml"],
+  "service": "backend",
+  "workspaceFolder": "/workspaces/parking-system",
+  "forwardPorts": [3000, 3001, 8000, 5432, 6379],
+  "portsAttributes": {
+    "3000": { "label": "Admin Dashboard", "onAutoForward": "openPreview" },
+    "3001": { "label": "User App (PWA)", "onAutoForward": "openPreview" },
+    "8000": { "label": "Backend API / Swagger", "onAutoForward": "openBrowser" }
+  },
+  "postCreateCommand": "bash .devcontainer/setup.sh",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "ms-python.vscode-pylance",
+        "esbenp.prettier-vscode",
+        "dbaeumer.vscode-eslint",
+        "bradlc.vscode-tailwindcss",
+        "formulahendry.auto-rename-tag",
+        "streetsidesoftware.code-spell-checker"
+      ],
+      "settings": {
+        "python.defaultInterpreterPath": "/workspaces/parking-system/backend/venv/bin/python",
+        "terminal.integrated.defaultProfile.linux": "bash"
+      }
+    }
+  },
+  "remoteUser": "vscode"
+}

@@ -1,0 +1,27 @@
+[Unit]
+Description=Parking System Backend
+After=network.target postgresql.service redis.service
+Requires=postgresql.service redis.service
+
+[Service]
+Type=exec
+User=parking
+Group=parking
+WorkingDirectory=/opt/parking-system/backend
+EnvironmentFile=/opt/parking-system/.env
+ExecStart=/opt/parking-system/backend/venv/bin/uvicorn app.main:app --host 0.0.0.0 --port 8000
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+
+# Security
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/parking-system/logs /opt/parking-system/config
+CapabilityBoundingSet=CAP_DAC_OVERRIDE CAP_GPIO
+
+[Install]
+WantedBy=multi-user.target

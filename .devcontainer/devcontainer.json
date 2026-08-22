@@ -1,7 +1,6 @@
 {
   "name": "Parking System",
-  "dockerComposeFile": ["../docker-compose.yml", "../docker-compose.override.yml"],
-  "service": "backend",
+  "image": "mcr.microsoft.com/devcontainers/universal:2",
   "workspaceFolder": "/workspaces/parking-system",
   "forwardPorts": [3000, 3001, 8000, 5432, 6379],
   "portsAttributes": {
@@ -28,4 +27,4 @@
     }
   },
   "remoteUser": "vscode"
-}
+}}
